@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #f7f5f2;
+  --foreground: #1c2b35;
+  --primary: #1c2b35;
+  --primary-foreground: #ffffff;
+  --accent: #c07a2a;
+  --accent-dark: #9e6320;
+  --card: #eae6e1;
+  --border: #d4cfc9;
+  --muted-foreground: #6e6a64;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  @apply bg-background text-primary font-sans antialiased;
+}
+
+::selection {
+  background: rgba(192, 122, 42, 0.25);
+}
