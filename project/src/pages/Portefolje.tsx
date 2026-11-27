@@ -12,7 +12,6 @@ interface ProjectCardData {
   year: string;
   area: string;
   description: string;
-  images: number;
 }
 
 const PROJECTS: ProjectCardData[] = [
@@ -23,7 +22,6 @@ const PROJECTS: ProjectCardData[] = [
     year: 'År',
     area: 'Areal (m²)',
     description: 'Prosjektpresentasjon.',
-    images: 1,
   },
   {
     title: 'Prosjekttittel kommer',
@@ -32,7 +30,6 @@ const PROJECTS: ProjectCardData[] = [
     year: 'År',
     area: 'Areal (m²)',
     description: 'Prosjektpresentasjon.',
-    images: 1,
   },
   {
     title: 'Prosjekttittel kommer',
@@ -41,7 +38,6 @@ const PROJECTS: ProjectCardData[] = [
     year: 'År',
     area: 'Areal (m²)',
     description: 'Prosjektpresentasjon.',
-    images: 1,
   },
   {
     title: 'Prosjekttittel kommer',
@@ -50,7 +46,6 @@ const PROJECTS: ProjectCardData[] = [
     year: 'År',
     area: 'Areal (m²)',
     description: 'Prosjektpresentasjon.',
-    images: 1,
   },
   {
     title: 'Prosjekttittel kommer',
@@ -59,7 +54,6 @@ const PROJECTS: ProjectCardData[] = [
     year: 'År',
     area: 'Areal (m²)',
     description: 'Prosjektpresentasjon.',
-    images: 1,
   },
   {
     title: 'Prosjekttittel kommer',
@@ -68,16 +62,6 @@ const PROJECTS: ProjectCardData[] = [
     year: 'År',
     area: 'Areal (m²)',
     description: 'Prosjektpresentasjon.',
-    images: 1,
-  },
-  {
-    title: 'Prosjekttittel kommer',
-    location: 'Sted',
-    workType: 'Arbeidstype',
-    year: 'År',
-    area: 'Areal (m²)',
-    description: 'Prosjektpresentasjon.',
-    images: 1,
   },
 ];
 
@@ -85,7 +69,9 @@ function PlaceholderImage() {
   return (
     <div className="flex aspect-[16/9] flex-col items-center justify-center gap-2 border border-border bg-[#DDD8D2]">
       <ImageOff className="h-7 w-7 text-muted-foreground/60" />
-      <p className="text-sm font-medium text-muted-foreground">Prosjektbilde</p>
+      <p className="text-sm font-medium text-muted-foreground">
+        Prosjektbilde kommer
+      </p>
     </div>
   );
 }
@@ -93,18 +79,15 @@ function PlaceholderImage() {
 function ProjectCard({ project }: { project: ProjectCardData }) {
   return (
     <article className="group flex h-full flex-col border border-border bg-card transition-shadow duration-300 hover:shadow-lg">
-      <div className="p-4 sm:p-5">
-        <span className="inline-flex items-center bg-primary px-3 py-1 text-xs font-semibold uppercase tracking-widest text-white">
-          Prosjekt
-        </span>
-      </div>
-
-      <div className="space-y-3 px-4 pb-4 sm:px-5 sm:pb-5">
+      <div className="space-y-3 p-4 sm:p-5">
         <PlaceholderImage />
       </div>
 
       <div className="flex-1 px-4 pb-6 sm:px-5 sm:pb-8">
-        <h3 className="font-display text-2xl font-semibold">{project.title}</h3>
+        <h3 className="font-display text-2xl font-semibold">
+          {project.title}
+        </h3>
+
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
           {project.description}
         </p>
@@ -115,16 +98,19 @@ function ProjectCard({ project }: { project: ProjectCardData }) {
             <dt className="sr-only">Sted</dt>
             <dd className="text-muted-foreground">{project.location}</dd>
           </div>
+
           <div className="flex items-center gap-2">
             <FileText className="h-4 w-4 shrink-0 text-accent" />
             <dt className="sr-only">Arbeidstype</dt>
             <dd className="text-muted-foreground">{project.workType}</dd>
           </div>
+
           <div className="flex items-center gap-2">
             <CalendarDays className="h-4 w-4 shrink-0 text-accent" />
             <dt className="sr-only">År</dt>
             <dd className="text-muted-foreground">{project.year}</dd>
           </div>
+
           <div className="flex items-center gap-2">
             <Camera className="h-4 w-4 shrink-0 text-accent" />
             <dt className="sr-only">Areal</dt>
@@ -141,14 +127,13 @@ export default function Portefolje() {
     <>
       <PageMeta
         title="Portefølje – Prosjekter | Taklink"
-        description="Se prosjekter og takarbeider fra Lillestrøm Tak og Membran AS i Romerike og Oslo."
+        description="Se eksempler på takarbeider utført av Lillestrøm Tak og Membran AS i Romerike og Oslo. Prosjektpresentasjon under utvikling."
       />
 
       <PageHero label="Portefølje" title="Våre prosjekter">
-        En samling av prosjekter vi har utført.
+        En samling av prosjekter vi har utført. Denne siden fylles med reelt innhold fortløpende.
       </PageHero>
 
-      {/* Editorial intro */}
       <section className="bg-background py-16 lg:py-20">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 md:grid-cols-2 lg:px-8">
           <FadeUp>
@@ -159,20 +144,20 @@ export default function Portefolje() {
 
           <FadeUp delay={0.15}>
             <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Gode takarbeider kjennes igjen på detaljene: riktig utført membran,
-              gjennomtenkt avvanning og en pen helhetlig overflate. Her kan du
-              se et utvalg av takarbeider og prosjekter.
+              Gode takarbeider kjennes igjen på detaljene: riktig utført membran, gjennomtenkt avvanning og en pen helhetlig overflate. På denne siden vil vi vise frem utvalgte prosjekter fra Oslo og Akershus – fra mindre bygg til større flate tak.
             </p>
           </FadeUp>
         </div>
       </section>
 
-      {/* Project cards */}
       <section className="bg-background pb-20 lg:pb-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Stagger className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 lg:gap-x-10">
             {PROJECTS.map((project, i) => (
-              <StaggerItem key={i} className={i % 3 === 1 ? 'lg:mt-8' : ''}>
+              <StaggerItem
+                key={i}
+                className={i % 3 === 1 ? 'lg:mt-8' : ''}
+              >
                 <ProjectCard project={project} />
               </StaggerItem>
             ))}
@@ -180,7 +165,6 @@ export default function Portefolje() {
         </div>
       </section>
 
-      {/* CTA */}
       <section className="bg-background py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <FadeUp className="flex flex-col items-start justify-between gap-8 border border-border bg-card p-10 sm:p-14 md:flex-row md:items-center">
